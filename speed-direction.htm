@@ -1,0 +1,314 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Current Speed and Direction -- Free Online Tool</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="index, follow">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Current Speed and Direction - Free Online Tool",
+      "description": "Online tool that shows battery charge percentage and charging status.",
+      "url": "https://eakondratiev.github.io/batt.htm",
+      "applicationCategory": "Utility",
+      "operatingSystem": "Web",
+      "datePublished": "2026-11-23",
+      "dateModified": "2026-11-24"
+    }
+    </script>
+
+    <meta name="apple-mobile-web-app-title" content="Current Speed and Direction" />
+    <meta name="application-name" content="Current Speed and Direction" />
+
+    <meta property="og:site_name" content="Tool">
+    <meta property="og:title" content="Current Speed and Direction">
+    <meta name="description" content="Online tool that shows battery charge percentage and charging status.">
+    <meta property="og:description" content="Online tool that shows battery charge percentage and charging status.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://eakondratiev.github.io/speed-direction.htm">
+    <link rel="canonical" href="https://eakondratiev.github.io/speed-direction.htm">
+    
+    <meta name="msapplication-config" content="/assets/icons/browserconfig.xml" />
+    <meta name="theme-color" content="#444444" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon-180.png" />
+    <link rel="manifest" href="/assets/icons/manifest.json" />
+    <link rel="icon" type="image/png" href="/assets/icons/favicon-96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="/assets/icons/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/assets/icons/favicon-16.png" sizes="16x16" />
+    
+    <link href="/assets/main.css?20250926" rel="stylesheet" type="text/css" />
+    <script src="/assets/menu.min.js?20261124"></script>
+    <script src="/assets/web-app.js"></script>
+    <style>
+
+    </style>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!--script async src="https://www.googletagmanager.com/gtag/js?id=G-PTBT00LYFH"></!--script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-PTBT00LYFH');
+    </script -->
+  </head>
+  <body>
+    <div class="main-content">
+      <div class="page-wide header">
+        <header class="content">
+          <button class="site-menu-btn" aria-label="Open the site menu">
+            <div></div>
+            <div></div>
+            <div></div>
+          </button>
+          <div class="site-title"><a class="site-logo" href="/">TOOL</a></div>
+        </header>
+        <nav class="content site-nav" aria-label="Site menu">
+          <h3 class="site-nav-header">Online Tools</h3>
+          <ul>
+          <li class="site-nav-top-item"><a href="crd-reader.htm">CRD File Reader Console App</a></li>
+          <li class="site-nav-top-item"><a href="file.htm">File Type by Content</a></li>
+          <li class="site-nav-top-item"><a href="sha256.htm">File SHA-256 Checksum</a></li>
+          <li class="site-nav-top-item"><a href="batt.htm">Battery Status</a></li>
+          <li class="site-nav-top-item"><a href="mouse-events.htm">Mouse Events</a></li>
+          <li class="site-nav-top-item"><a href="iprange.htm">IPv4 Ranges</a></li>
+          <li class="site-nav-top-item"><a href="nslookup.htm">DNS over HTTPS</a></li>
+          <li class="site-nav-top-item"><a href="regex.htm">Test Regular Expressions</a></li>
+          <li class="site-nav-top-item"><a href="roman-numerals.htm">Convert a Roman Number</a></li>
+          <li class="site-nav-top-item"><a href="floating-point-representation.htm">Representation of Floating-point Numbers 32 and 64 bits</a></li>
+          <li class="site-nav-top-item"><a href="floating-point-summation.htm">Floating-point Summation</a></li>
+          <li class="site-nav-top-item"><a href="speed.htm">Speed &amp; Distance</a></li>
+          <li class="site-nav-top-item"><a href="ws.htm">Text Characters Analyzer</a></li>
+          </ul>
+          <h3 class="site-nav-header">Console Tools</h3>
+          <ul>
+            <li class="site-nav-top-item"><a href="crd-reader.htm">CRD Reader</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="page-wide">
+        <div class="content page-content">
+          <noscript><div>This site requires JavaScript to function properly. Please enable it in your browser settings.</div></noscript>
+          <div id="incompatible-browser">Please, update your browser.</div>
+          <h1>Current Speed and Direction</h1>
+
+          <p class="description">
+            Current speed and direction
+          </p>
+
+          <div class="page-direction">
+            <b id="page-direction-value"></b>
+          </div>
+          <div class="page-speed">
+            <b id="page-speed-value"></b> kph
+          </div>
+
+          <div style="margin-top:1rem" class="label" id="page-status">waiting...</div>
+
+          <div class="page-tags">
+            <b>#Speedometer</b> <b>#Direction</b> <b>#Mobile</b> <b>#Online</b> <b>#Charge</b>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-wide footer">
+      <div class="footer-menu">
+        <ul>
+        <li><a href="crd-reader.htm">CRD File Reader Console App</a></li>
+        <li><a href="file.htm">Get File Type by Content</a></li>
+        <li><a href="sha256.htm">Verify File SHA-256 Checksum</a></li>
+        <li><a href="batt.htm">Battery Status</a></li>
+        <li><a href="mouse-events.htm">Mouse Events</a></li>
+        <li><a href="iprange.htm">IPv4 Ranges</a></li>
+        <li><a href="nslookup.htm">DNS over HTTPS</a></li>
+        <li><a href="regex.htm">Test Regular Expressions</a></li>
+        <li><a href="roman-numerals.htm">Roman Numerals Converter</a></li>
+        <li><a href="floating-point-representation.htm">Floating-point Representation, 32/64 bit</a></li>
+        <li><a href="floating-point-summation.htm">Floating-point Summation</a></li>
+        <li><a href="speed.htm">Speed &amp; Distance Scale</a></li>
+        <li><a href="ws.htm">Character Code Detector</a></li>
+        </ul>
+      </div>
+      imperfect <b>tools</b>
+    </div>
+    <script>
+
+        if (document.getElementsByClassName === undefined ||
+            !Element.prototype.addEventListener) {
+
+          document.getElementById('incompatible-browser').style.display = 'block';
+
+        }
+        else {
+
+          var speedEl = document.getElementById('page-speed-value');
+          var headingEl = document.getElementById('page-direction-value');
+          var statusEl = document.getElementById('page-status');
+
+          var lastUpdate = 0;     // timestamp of the last watchPosition event
+          var lastCoords = null;  // { lat, lon, t } - used for fallback speed/azimuth
+          var lastHeading = null;  // last known heading in degrees
+          var watchId = null;
+          var gpsAvailable = false; // true once we see a high-accuracy fix
+
+          var STALE_MS = 5000;        // data older than this is considered stale
+          var ACCURACY_THRESHOLD = 100; // meters; worse than this = no real GPS
+
+          // Compute the bearing (azimuth) between two points, in degrees from north
+          function azimuth(lat1, lon1, lat2, lon2) {
+            var toRad = function (d) { return d * Math.PI / 180; };
+            var toDeg = function (r) { return r * 180 / Math.PI; };
+            var phi1 = toRad(lat1);
+            var phi2 = toRad(lat2);
+            var dLambda = toRad(lon2 - lon1);
+            var y = Math.sin(dLambda) * Math.cos(phi2);
+            var x = Math.cos(phi1) * Math.sin(phi2) -
+              Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLambda);
+            return (toDeg(Math.atan2(y, x)) + 360) % 360;
+          }
+
+          // Distance between two points in meters (haversine formula)
+          function haversine(lat1, lon1, lat2, lon2) {
+            var R = 6371000; // Earth radius in meters
+            var toRad = function (d) { return d * Math.PI / 180; };
+            var phi1 = toRad(lat1);
+            var phi2 = toRad(lat2);
+            var dPhi = toRad(lat2 - lat1);
+            var dLambda = toRad(lon2 - lon1);
+            var sinPhi = Math.sin(dPhi / 2);
+            var sinLambda = Math.sin(dLambda / 2);
+            var a = sinPhi * sinPhi +
+              Math.cos(phi1) * Math.cos(phi2) * sinLambda * sinLambda;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+          }
+
+          // Clear the speed/heading values (used when GPS is not available)
+          function clearValues() {
+            speedEl.textContent = '';
+            headingEl.textContent = '';
+          }
+
+          // Update the status line and mark stale data visually
+          function render() {
+            var age, stale, seconds;
+
+            if (!gpsAvailable) {
+              statusEl.textContent = 'No GPS available';
+              clearValues();
+              return;
+            }
+
+            age = Date.now() - lastUpdate;
+            stale = age > STALE_MS;
+
+            if (lastUpdate === 0) {
+              statusEl.textContent = 'waiting for GPS...';
+            } else if (stale) {
+              seconds = Math.round(age / 1000);
+              statusEl.textContent = 'last update ' + seconds + ' s ago';
+            } else {
+              statusEl.textContent = 'live';
+            }
+
+            // Toggle a class on <body> so CSS can dim stale values
+            if (document.body.classList) {
+              document.body.classList.toggle('stale', stale);
+            } else {
+              var cls = document.body.className;
+              if (stale) {
+                if (cls.indexOf('stale') === -1) {
+                  document.body.className = (cls + ' stale').replace(/^\s+/, '');
+                }
+              } else {
+                document.body.className = cls.replace(/\bstale\b/g, '')
+                  .replace(/\s+/g, ' ')
+                  .replace(/^\s+|\s+$/g, '');
+              }
+            }
+          }
+
+          // Called on every geolocation event
+          function onPosition(position) {
+            var coords = position.coords;
+            var speed = coords.speed;
+            var heading = coords.heading;
+            var latitude = coords.latitude;
+            var longitude = coords.longitude;
+            var accuracy = coords.accuracy;
+            var dt, d, v;
+
+            // Poor accuracy means Wi-Fi/IP positioning, not real GPS.
+            // Show a message and output nothing.
+            if (accuracy > ACCURACY_THRESHOLD) {
+              gpsAvailable = false;
+              statusEl.textContent = 'No GPS available';
+              clearValues();
+              return;
+            }
+
+            gpsAvailable = true;
+            lastUpdate = Date.now();
+
+            // --- Speed ---
+            if (speed !== null) {
+              // Device reports speed in m/s
+              speedEl.textContent = (speed * 3.6).toFixed(1);
+            } else if (lastCoords) {
+              // Fallback: compute speed from distance / time
+              dt = (lastUpdate - lastCoords.t) / 1000;
+              if (dt > 0) {
+                d = haversine(lastCoords.lat, lastCoords.lon, latitude, longitude);
+                v = (d / dt) * 3.6;
+                speedEl.textContent = v.toFixed(1);
+              }
+            } else {
+              speedEl.textContent = '0.0';
+            }
+
+            // --- Heading ---
+            if (heading !== null) {
+              lastHeading = heading;
+            } else if (lastCoords) {
+              // Fallback: compute bearing between the last two points
+              lastHeading = azimuth(lastCoords.lat, lastCoords.lon, latitude, longitude);
+            }
+            headingEl.textContent = lastHeading !== null
+              ? Math.round(lastHeading) + '\u00b0'
+              : 'n/a';
+
+            lastCoords = { lat: latitude, lon: longitude, t: lastUpdate };
+            render();
+          }
+
+          // Error handler for geolocation
+          function onGeoError(error) {
+            statusEl.textContent = 'error: ' + error.message;
+            if (window.console && console.error) {
+              console.error('Geolocation error:', error);
+            }
+          }
+
+          if ('geolocation' in navigator) {
+            watchId = navigator.geolocation.watchPosition(
+              onPosition,
+              onGeoError,
+              {
+                enableHighAccuracy: true, // required for real GPS
+                maximumAge: 0,
+                timeout: 15000
+              }
+            );
+
+            // Heartbeat: refresh the status line every second even if no events arrive
+            setInterval(render, 1000);
+          } else {
+            statusEl.textContent = 'Geolocation is not supported';
+          }
+
+        }
+
+    </script>
+  </body>
+</html>
