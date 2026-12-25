@@ -143,18 +143,19 @@
         }
         else {
 
+          // Grab references to the elements already present in the HTML
           var speedEl = document.getElementById('page-speed-value');
           var headingEl = document.getElementById('page-direction-value');
           var statusEl = document.getElementById('page-status');
 
-          var lastUpdate = 0;     // timestamp of the last watchPosition event
-          var lastCoords = null;  // { lat, lon, t } - used for fallback speed/azimuth
-          var lastHeading = null;  // last known heading in degrees
+          var lastUpdate = 0;      // timestamp of the last watchPosition event
+          var lastCoords = null;   // { lat, lon, t } - used for fallback speed/azimuth
+          var lastHeading = null;   // last known heading in degrees
           var watchId = null;
-          var gpsAvailable = false; // true once we see a high-accuracy fix
+          var gpsAvailable = false;  // true once we see a high-accuracy fix
 
-          var STALE_MS = 5000;        // data older than this is considered stale
-          var ACCURACY_THRESHOLD = 100; // meters; worse than this = no real GPS
+          var STALE_MS = 5000; // data older than this is considered stale
+          var ACCURACY_THRESHOLD = 100;  // meters; worse than this = no real GPS
 
           // Compute the bearing (azimuth) between two points, in degrees from north
           function azimuth(lat1, lon1, lat2, lon2) {
@@ -195,7 +196,7 @@
             var age, stale, seconds;
 
             if (!gpsAvailable) {
-              statusEl.textContent = 'No GPS available';
+              // Keep the message set by onGeoError / permission check
               clearValues();
               return;
             }
@@ -284,28 +285,92 @@
 
           // Error handler for geolocation
           function onGeoError(error) {
-            statusEl.textContent = 'error: ' + error.message;
+            gpsAvailable = false;
+            clearValues();
+
+            if (error.code === 1) {
+              statusEl.textContent = 'Geolocation permission denied - please allow access';
+            } else if (error.code === 2) {
+              statusEl.textContent = 'Position unavailable';
+            } else if (error.code === 3) {
+              statusEl.textContent = 'Geolocation timeout';
+            } else {
+              statusEl.textContent = 'error: ' + error.message;
+            }
+
             if (window.console && console.error) {
               console.error('Geolocation error:', error);
             }
           }
 
-          if ('geolocation' in navigator) {
-            watchId = navigator.geolocation.watchPosition(
-              onPosition,
-              onGeoError,
-              {
-                enableHighAccuracy: true, // required for real GPS
-                maximumAge: 0,
-                timeout: 15000
-              }
-            );
+          // Query the current geolocation permission state.
+          // Calls the optional callback with the state string ('granted' | 'prompt' | 'denied').
+          // Returns true if permission is already granted, false otherwise.
+          function checkPermissionState(callback) {
+            if (!navigator.permissions || !navigator.permissions.query) {
+              if (callback) { callback('unsupported'); }
+              return false;
+            }
 
-            // Heartbeat: refresh the status line every second even if no events arrive
-            setInterval(render, 1000);
-          } else {
-            statusEl.textContent = 'Geolocation is not supported';
+            navigator.permissions.query({ name: 'geolocation' }).then(function (result) {
+              if (callback) { callback(result.state); }
+
+              // Listen for permission changes (e.g. user resets in browser settings)
+              result.addEventListener('change', function () {
+                if (callback) { callback(result.state); }
+              });
+
+              return result.state === 'granted';
+            }).catch(function () {
+              if (callback) { callback('error'); }
+              return false;
+            });
+
+            // The promise is async, so we cannot return its value synchronously.
+            // Return false here as a safe default; use the callback for the real state.
+            return false;
           }
+
+          // Start watching the position (only once)
+          function startWatching() {
+            if (watchId !== null) { return; }
+
+            if ('geolocation' in navigator) {
+              watchId = navigator.geolocation.watchPosition(
+                onPosition,
+                onGeoError,
+                {
+                  enableHighAccuracy: true, // required for real GPS
+                  maximumAge: 5000,
+                  timeout: 30000
+                }
+              );
+
+              // Heartbeat: refresh the status line every second even if no events arrive
+              setInterval(render, 1000);
+            } else {
+              statusEl.textContent = 'Geolocation is not supported';
+            }
+          }
+
+          // Boot: check permission first, then start watching
+          checkPermissionState(function (state) {
+            if (state === 'granted') {
+              statusEl.textContent = 'Permission granted';
+              startWatching();
+            } else if (state === 'denied') {
+              statusEl.textContent = 'Geolocation permission denied - please allow access';
+            } else if (state === 'prompt') {
+              statusEl.textContent = 'Waiting for permission...';
+              startWatching(); // calling watchPosition will trigger the prompt
+            } else if (state === 'unsupported') {
+              statusEl.textContent = 'Permissions API not supported';
+              startWatching(); // fall back to just calling watchPosition
+            } else {
+              statusEl.textContent = 'Permission query failed';
+              startWatching();
+            }
+          });
 
         }
 
