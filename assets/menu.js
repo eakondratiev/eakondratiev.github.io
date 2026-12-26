@@ -22,6 +22,7 @@
  * 2025-04-27 T.log() truncates long query strings.
  * 2025-09-26 nslookup.htm added to menu
  * 2026-11-24 batt.htm added to menu
+ * 2026-12-26 use T.printConsoleLogs = true to use console.log.
  */
 // ==ClosureCompiler==
 // @compilation_level SIMPLE_OPTIMIZATIONS
@@ -380,8 +381,8 @@
       return n.toLocaleString (locales, options);
     }
     catch (e) {
-      console.log ('T.formatNumber', e);
-      return n.toString();
+      debugLog('T.formatNumber', e);
+      return String(n);
     }
 
   }
@@ -480,7 +481,7 @@
     }
 
     var data = [
-      'e=' + eventName,
+      'e=' + encodeURIComponent (eventName),
       'p=' + encodeURIComponent (window.location.pathname),
       'q=' + encodeURIComponent (qs)];
 
@@ -491,17 +492,32 @@
     // 2. send
     fetch(url + data.join('&'), {method:'GET'})
       .then(function (response) {
-        if (!response.ok) { console.log ('HTTP error. Status: ' + response.status); }
-          return response.text();
+        if (!response.ok) { debugLog('HTTP error. Status: ' + response.status); }
+        if (T.printConsoleLogs) { return response.text(); }
+        return;
         }
       )
       .then(function (text) { 
-        //console.log ('GOT ' + text);
+        debugLog ('GOT ' + text);
       })
       .catch(function(err) {
-        //console.error (err);
+        debugLog ('Log error', err);
       });
 
+  }
+
+  /**
+   * Logs one or more messages or values to the browser console if enabled.
+   * @param {...*} var_args One or more texts, messages, or values to log.
+   */
+  function debugLog() {
+    if (T.printConsoleLogs && window.console && window.console.log) {
+      try {
+        Function.prototype.apply.call(window.console.log, window.console, arguments);
+      } catch (e) {
+        // no logging errors in legacy browsers
+      }
+    }
   }
 
 }(window.T = window.T || {}));
