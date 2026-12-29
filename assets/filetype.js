@@ -34,6 +34,7 @@
  * 2026-05-26 MSP, MST added
  * 2026-05-27 VSDX, VIS, PUB
  * 2026-05-28, 2-26-05-29 ICC fixed, Corel CDR and RIF added
+ * 2026-12-29 GGUF with version.
  */
 
 /**
@@ -248,6 +249,7 @@ function fileTypePage(options) {
     'evt': {description: 'evt, Windows Event Viewer file'},
     'dat-reg': {description: 'dat, a Windows Registry file'},
     'LNK': {description: 'lnk, a Windows shortcut file'},
+    'GGUF': {description: 'GGUF, a single binary file bundling AI/LLM weights, tokenizer, and metadata.'},
 
     // text
     'UTF8': {description: 'UTF-8 byte order mark, commonly seen in text files'},
@@ -580,6 +582,12 @@ function fileTypePage(options) {
       else if (resultText === 'cdr') {
         let ver = getInfo_CDR(auxBytes[1]);
         if (ver !== '') {
+          parsedInfo = getResultProperty ('Version', ver);
+        }
+      }
+      else if (resultText === 'GGUF') {
+        let ver = auxBytes[1];
+        if (ver !== 0) {
           parsedInfo = getResultProperty ('Version', ver);
         }
       }
