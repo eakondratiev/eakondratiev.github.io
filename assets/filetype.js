@@ -34,7 +34,7 @@
  * 2026-05-26 MSP, MST added
  * 2026-05-27 VSDX, VIS, PUB
  * 2026-05-28, 2-26-05-29 ICC fixed, Corel CDR and RIF added
- * 2026-12-29 GGUF with version.
+ * 2026-12-30 GGUF with version.
  */
 
 /**
@@ -586,9 +586,17 @@ function fileTypePage(options) {
         }
       }
       else if (resultText === 'GGUF') {
-        let ver = auxBytes[1];
+        let ver = auxBytes[0];
         if (ver !== 0) {
           parsedInfo = getResultProperty ('Version', ver);
+        }
+        let tensors = auxBytes[1];
+        if (tensors !== 0) {
+          parsedInfo += getResultProperty ('Tensors', tensors);
+        }
+        let mde = auxBytes[2];
+        if (mde !== 0) {
+          parsedInfo += getResultProperty ('Metadata entries', mde);
         }
       }
       else if (IMG_TYPES.has (resultText)) {
